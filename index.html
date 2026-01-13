@@ -5,140 +5,236 @@
   <title>OPR Generator SK Talungan Telipok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Library PDF -->
+  <!-- PDF Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #f2f4f7;
       margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      background: white;
-      padding: 20px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .header img {
-      height: 70px;
-    }
-    h2 {
-      text-align: center;
-      margin: 10px 0 20px;
-    }
-    label {
-      font-weight: bold;
-      display: block;
-      margin-top: 10px;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 20px;
-      padding: 12px;
-      width: 100%;
-      font-size: 16px;
-      background: #1976d2;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #0d47a1;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f4f9;
     }
 
-    /* REPORT */
+    .wrapper {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 30px;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 15px;
+    }
+
+    .header img {
+      height: 65px;
+    }
+
+    .title {
+      text-align: center;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .title p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .section h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #1f2937;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .upload {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+    }
+
+    /* REPORT (PDF) */
     #report {
       display: none;
       font-size: 12px;
     }
+
+    #report h2 {
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
     }
+
     table, th, td {
-      border: 1px solid black;
+      border: 1px solid #000;
     }
+
+    th {
+      background: #f3f4f6;
+      width: 25%;
+    }
+
     th, td {
       padding: 6px;
       vertical-align: top;
     }
+
     .img-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 6px;
       margin-top: 10px;
     }
+
     .img-grid img {
       width: 100%;
       height: 120px;
       object-fit: cover;
-      border: 1px solid black;
+      border: 1px solid #000;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
     }
   </style>
 </head>
 
 <body>
-<div class="container">
 
+<div class="wrapper">
   <div class="header">
     <img src="https://i.ibb.co/C5JwGJcN/logo-sekolah.png">
+    <div class="title">
+      <h2>LAPORAN OPR</h2>
+      <p>SK Talungan Telipok · TS25</p>
+    </div>
     <img src="https://i.ibb.co/C5PZvVcs/logo-ts25.png">
   </div>
 
-  <h2>LAPORAN OPR SK TALUNGAN TELIPOK</h2>
+  <div class="section">
+    <h3>Maklumat Aktiviti</h3>
+    <div class="grid">
+      <div>
+        <label>Nama Program / Aktiviti</label>
+        <input id="nama">
+      </div>
+      <div>
+        <label>Anjuran</label>
+        <input id="anjuran">
+      </div>
+      <div>
+        <label>Tarikh</label>
+        <input id="tarikh">
+      </div>
+      <div>
+        <label>Masa</label>
+        <input id="masa">
+      </div>
+      <div>
+        <label>Tempat</label>
+        <input id="tempat">
+      </div>
+      <div>
+        <label>Sasaran</label>
+        <input id="sasaran">
+      </div>
+    </div>
+  </div>
 
-  <label>Nama Program / Aktiviti</label>
-  <input id="nama">
+  <div class="section">
+    <h3>Butiran Pelaksanaan</h3>
+    <label>Objektif</label>
+    <textarea id="objektif"></textarea>
 
-  <label>Anjuran</label>
-  <input id="anjuran">
+    <label>Aktiviti</label>
+    <textarea id="aktiviti"></textarea>
 
-  <label>Tarikh</label>
-  <input id="tarikh">
+    <div class="upload">
+      <label>Muat Naik Gambar (maksimum 6)</label>
+      <input type="file" id="images" multiple accept="image/*">
+    </div>
+  </div>
 
-  <label>Masa</label>
-  <input id="masa">
-
-  <label>Tempat</label>
-  <input id="tempat">
-
-  <label>Sasaran</label>
-  <input id="sasaran">
-
-  <label>Objektif</label>
-  <textarea id="objektif"></textarea>
-
-  <label>Aktiviti</label>
-  <textarea id="aktiviti"></textarea>
-
-  <label>Muat Naik Gambar (maks 6)</label>
-  <input type="file" id="images" multiple accept="image/*">
-
-  <button onclick="janaPDF()">JANA PDF</button>
-
+  <button class="btn" onclick="janaPDF()">JANA PDF</button>
 </div>
 
+<!-- REPORT PDF -->
 <div id="report">
   <div class="header">
     <img src="https://i.ibb.co/C5JwGJcN/logo-sekolah.png">
+    <div class="title">
+      <h2>LAPORAN OPR SK TALUNGAN TELIPOK</h2>
+    </div>
     <img src="https://i.ibb.co/C5PZvVcs/logo-ts25.png">
   </div>
-
-  <h2 style="text-align:center;">LAPORAN OPR SK TALUNGAN TELIPOK</h2>
 
   <table>
     <tr><th>Nama Program</th><td id="r_nama"></td></tr>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>OPR Generator SK Talungan Telipok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Library PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header img {
+      height: 70px;
+    }
+    h2 {
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0d47a1;
+    }
+
+    /* REPORT */
+    #report {
+      display: none;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid black;
+    }
+    th, td {
+      padding: 6px;
+      vertical-align: top;
+    }
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .img-grid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <img src="https://i.ibb.co/C5JwGJcN/logo-sekolah.png">
+    <img src="https://i.ibb.co/C5PZvVcs/logo-ts25.png">
+  </div>
+
+  <h2>LAPORAN OPR SK TALUNGAN TELIPOK</h2>
+
+  <label>Nama Program / Aktiviti</label>
+  <input id="nama">
+
+  <label>Anjuran</label>
+  <input id="anjuran">
+
+  <label>Tarikh</label>
+  <input id="tarikh">
+
+  <label>Masa</label>
+  <input id="masa">
+
+  <label>Tempat</label>
+  <input id="tempat">
+
+  <label>Sasaran</label>
+  <input id="sasaran">
+
+  <label>Objektif</label>
+  <textarea id="objektif"></textarea>
+
+  <label>Aktiviti</label>
+  <textarea id="aktiviti"></textarea>
+
+  <label>Muat Naik Gambar (maks 6)</label>
+  <input type="file" id="images" multiple accept="image/*">
+
+  <button onclick="janaPDF()">JANA PDF</button>
+
+</div>
+
+<div id="report">
+  <div class="header">
+    <img src="https://i.ibb.co/C5JwGJcN/logo-sekolah.png">
+    <img src="https://i.ibb.co/C5PZvVcs/logo-ts25.png">
+  </div>
+
+  <h2 style="text-align:center;">LAPORAN OPR SK TALUNGAN TELIPOK</h2>
+
+  <table>
+    <tr><th>Nama Program</th><td id="r_nama"></td></tr>
+    <tr><th>Anjuran</th><td id="r_anjuran"></td></tr>
+    <tr><th>Tarikh</th><td id="r_tarikh"></td></tr>
+    <tr><th>Masa</th><td id="r_masa"></td></tr>
+    <tr><th>Tempat</th><td id="r_tempat"></td></tr>
+    <tr><th>Sasaran</th><td id="r_sasaran"></td></tr>
+    <tr><th>Objektif</th><td id="r_objektif"></td></tr>
+    <tr><th>Aktiviti</th><td id="r_aktiviti"></td></tr>
+  </table>
+
+  <h4>Dokumentasi Aktiviti</h4>
+  <div class="img-grid" id="r_images"></div>
+</div>
+
+<script>
+async function janaPDF() {
+  r_nama.innerText = nama.value;
+  r_anjuran.innerText = anjuran.value;
+  r_tarikh.innerText = tarikh.value;
+  r_masa.innerText = masa.value;
+  r_tempat.innerText = tempat.value;
+  r_sasaran.innerText = sasaran.value;
+  r_objektif.innerText = objektif.value;
+  r_aktiviti.innerText = aktiviti.value;
+
+  const grid = document.getElementById("r_images");
+  grid.innerHTML = "";
+  for (let i = 0; i < Math.min(images.files.length, 6); i++) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(images.files[i]);
+    grid.appendChild(img);
+  }
+
+  const report = document.getElementById("report");
+  report.style.display = "block";
+
+  const canvas = await html2canvas(report, { scale: 2 });
+  const imgData = canvas.toDataURL("image/png");
+
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("p", "mm", "a4");
+  pdf.addImage(imgData, "PNG", 10, 10, 190, 0);
+  pdf.save("OPR_SK_Talungan.pdf");
+
+  report.style.display = "none";
+}
+</script>
+
+</body>
+</html>

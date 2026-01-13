@@ -192,7 +192,7 @@
       </div>
       <div>
         <label>Tarikh</label>
-        <input id="tarikh">
+        <input type="date" id="tarikh">
       </div>
       <div>
         <label>Masa</label>
@@ -231,31 +231,54 @@
   <div class="header">
     <img src="https://i.ibb.co/C5JwGJcN/logo-sekolah.png">
     <div class="title">
-      <h2>LAPORAN OPR SK TALUNGAN TELIPOK</h2>
+      <strong>SEKOLAH KEBANGSAAN TALUNGAN</strong><br>
+      Peti Surat 110, 88450 Kota Kinabalu, Sabah<br><br>
+      <strong>LAPORAN ONE PAGE REPORT (OPR)</strong>
     </div>
-    <img src="https://i.ibb.co/C5PZvVcs/logo-ts25.png">
   </div>
 
   <table>
-    <tr><th>Nama Program</th><td id="r_nama"></td></tr>
+    <tr><th>Nama Program / Aktiviti</th><td id="r_nama"></td></tr>
     <tr><th>Anjuran</th><td id="r_anjuran"></td></tr>
     <tr><th>Tarikh</th><td id="r_tarikh"></td></tr>
     <tr><th>Masa</th><td id="r_masa"></td></tr>
     <tr><th>Tempat</th><td id="r_tempat"></td></tr>
     <tr><th>Sasaran</th><td id="r_sasaran"></td></tr>
-    <tr><th>Objektif</th><td id="r_objektif"></td></tr>
-    <tr><th>Aktiviti</th><td id="r_aktiviti"></td></tr>
   </table>
 
-  <h4>Dokumentasi Aktiviti</h4>
+  <p><strong>Objektif:</strong><br><span id="r_objektif"></span></p>
+
+  <p><strong>Aktiviti:</strong><br><span id="r_aktiviti"></span></p>
+
+  <p><strong>Dokumentasi Aktiviti:</strong></p>
   <div class="img-grid" id="r_images"></div>
+
+  <br>
+  <p>
+    Disediakan oleh:<br><br>
+    .........................................................<br>
+    Nama Guru:<br>
+    Jawatan:<br>
+    Tarikh:
+  </p>
 </div>
 
+
 <script>
+function formatTarikhBM(dateStr) {
+  if (!dateStr) return "";
+  const bulan = [
+    "Januari","Februari","Mac","April","Mei","Jun",
+    "Julai","Ogos","September","Oktober","November","Disember"
+  ];
+  const d = new Date(dateStr);
+  return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+}
+
 async function janaPDF() {
   r_nama.innerText = nama.value;
   r_anjuran.innerText = anjuran.value;
-  r_tarikh.innerText = tarikh.value;
+  r_tarikh.innerText = formatTarikhBM(tarikh.value);
   r_masa.innerText = masa.value;
   r_tempat.innerText = tempat.value;
   r_sasaran.innerText = sasaran.value;
